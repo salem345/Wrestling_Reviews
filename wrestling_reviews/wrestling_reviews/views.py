@@ -249,7 +249,6 @@ def wrestler_detail(request, pk):
     }
     return render(request, 'wrestlers/detail.html', context)
 
-@user_passes_test(is_superuser)
 def add_wrestler(request):
 
     if request.method == 'POST':
@@ -273,7 +272,6 @@ def edit_wrestler(request, pk):
     context = {'form': form, 'title': 'Add Wrestler'}
     return render(request, 'wrestlers/form.html', context)
 
-@user_passes_test(is_superuser)
 def edit_wrestler(request, pk):
     wrestler = get_object_or_404(Wrestler, pk=pk)
 
@@ -297,7 +295,6 @@ def events_list(request):
     context = {'form': form, 'title': 'Edit Wrestler', 'wrestler': wrestler}
     return render(request, 'wrestlers/form.html', context)
 
-@user_passes_test(is_superuser)
 def delete_wrestler(request, pk):
     wrestler = get_object_or_404(Wrestler, pk=pk)
     if request.method == 'POST':
@@ -369,7 +366,6 @@ def event_detail(request, pk):
     }
     return render(request, 'events/detail.html', context)
 
-@user_passes_test(is_superuser)
 def add_event(request):
 
     if request.method == 'POST':
@@ -393,7 +389,6 @@ def edit_event(request, pk):
     context = {'form': form, 'title': 'Add Event'}
     return render(request, 'events/form.html', context)
 
-@user_passes_test(is_superuser)
 def edit_event(request, pk):
     event = get_object_or_404(Event, pk=pk)
 
@@ -412,7 +407,6 @@ def edit_event(request, pk):
     context = {'form': form, 'title': 'Edit Event', 'event': event}
     return render(request, 'events/form.html', context)
 
-@user_passes_test(is_superuser)
 def delete_event(request, pk):
     event = get_object_or_404(Event, pk=pk)
     if request.method == 'POST':
