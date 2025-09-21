@@ -13,7 +13,7 @@ class Event(models.Model):
     class Meta:
         ordering = ["date", "-created_at", "-updated_at"]
 
-def __str__(self):
+    def __str__(self):
         return self.name
 
 # Create your models here.
